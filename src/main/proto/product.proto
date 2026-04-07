@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package com.example.product;
+
+option java_package = "com.example.product";
+option java_multiple_files = true;
+option java_outer_classname = "ProductProto";
+
+message Product {
+  int64 id = 1;
+  string name = 2;
+  double price = 3;
+  string description = 4;
+}
+
+message CreateProductRequest {
+  string name = 1;
+  double price = 2;
+  string description = 3;
+}
+
+message GetProductRequest {
+  int64 id = 1;
+}
+
+message UpdateProductRequest {
+  int64 id = 1;
+  string name = 2;
+  double price = 3;
+  string description = 4;
+}
+
+message DeleteProductRequest {
+  int64 id = 1;
+}
+
+message DeleteProductResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+service ProductService {
+  rpc CreateProduct(CreateProductRequest) returns (Product);
+  rpc ReadProduct(GetProductRequest) returns (Product);   // "read" as per your requirement
+  rpc UpdateProduct(UpdateProductRequest) returns (Product);
+  rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+}
